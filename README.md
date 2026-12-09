@@ -91,6 +91,34 @@ Units are typographic points. Zero main/small gridline or tick weight hides that
 
 If plot glyphs or shaded cells are unclear, use Help and preferences to switch plot characters or scan display. ASCII plotting is the default. The terminal host controls font and color support. Full-size previews are saved as temporary PNGs; Windows opens the default viewer when available. If a viewer cannot launch, the application reports the file path. The CLI and export do not require a graphical desktop. The file browser supports navigation, refresh and direct path entry for other drives. Saving cannot overwrite an existing export directory; change the new folder name instead.
 
+## Agent Skill: Mechanical Curve Studio Assistant
+
+The [Mechanical Curve Studio Assistant](skills/mechanical-curve-studio-assistant/SKILL.md) guides operators through the actual tensile calculator and Studio workspaces. It is an orchestration layer, not a second calculation solver or renderer. It supports job preparation and review, calculator-to-Studio transfer, digitization guidance, template selection, appearance settings, troubleshooting and native export verification.
+
+- For a skill-capable AI host, package the [skill directory](skills/mechanical-curve-studio-assistant/) as a ZIP containing that single directory, and import it using the host's supported custom-skill mechanism. For a filesystem-based host, use its documented skill installation location.
+- Example request: "Use Mechanical Curve Studio to validate my tensile job and generate an illustrative curve." An editable `plate-tensile-job/1.0` must first be reviewed in the calculator; export the selected specimen as `plate-tensile-training-qa/1.0` for Studio.
+- The assistant can guide a Windows operator without source access. To automate native exports, it needs an authorized local source checkout with the Studio dependencies installed. It does not substitute a renderer if Studio is unavailable.
+
+From the repository root, with dependencies installed, inspect the bundled synthetic handoff:
+
+```sh
+python skills/mechanical-curve-studio-assistant/scripts/studio_bridge.py --studio-root . --job tools/job_exchange/example_curve_handoff.json inspect
+```
+
+Generate a native illustrative chart with explicitly selected reference and illustrative displacement targets:
+
+```sh
+python skills/mechanical-curve-studio-assistant/scripts/studio_bridge.py --studio-root . --job tools/job_exchange/example_curve_handoff.json generate --specimen T01 --reference 1 --peak-displacement 20 --fracture-displacement 28 --out output/assistant-demo
+```
+
+Run the adapter integration tests:
+
+```sh
+python skills/mechanical-curve-studio-assistant/scripts/test_studio_bridge.py --studio-root .
+```
+
+See the [operator workflow](skills/mechanical-curve-studio-assistant/references/studio-workflow.md) and [framework](skills/mechanical-curve-studio-assistant/references/framework.md). Generated curves remain explicitly illustrative; source expectation agreement and actual material conformity are different questions. The assistant adapter has passed local integration tests against Studio 3.4.2-rc1; actual installed-skill activation remains unverified.
+
 ## Expert workflow and automation
 
 The compact, shortcut-driven workspace remains available with `python launch.py --expert` or `MechanicalCurveStudio.exe --expert`. It retains F1-F10, direct path edits, calibration and export controls. The guided workflow is recommended for new operators; the expert/CLI routes require independent source review by the operator.

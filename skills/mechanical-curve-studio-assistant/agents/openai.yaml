@@ -1,0 +1,4 @@
+interface:
+  display_name: "Mechanical Curve Studio Assistant"
+  short_description: "Guide and run the existing Mechanical Curve Studio workflow"
+  default_prompt: "Help me validate my tensile job and generate an illustration using Mechanical Curve Studio."

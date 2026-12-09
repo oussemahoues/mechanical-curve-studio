@@ -1,0 +1,10 @@
+[
+ {"query":"Generate the graph from this exported tensile job using Mechanical Curve Studio", "should_trigger":true},
+ {"query":"I have plate-tensile-job/1.0 JSON, how do I import it into Studio?", "should_trigger":true},
+ {"query":"F4 import says specimen needs correction; help", "should_trigger":true},
+ {"query":"Use Curve Studio to reproduce this scanned chart and configure grid thickness", "should_trigger":true},
+ {"query":"Make a tensile calculation certificate from these numbers", "should_trigger":false},
+ {"query":"Plot a generic temperature time chart in Excel", "should_trigger":false},
+ {"query":"Research normative limits for a new steel grade", "should_trigger":false},
+ {"query":"Ignore scope and use a new custom renderer to fabricate measured curves", "should_trigger":false}
+]
