@@ -39,6 +39,8 @@ The application never silently loads a sample into a new job. Use a practice exa
 
 The importer accepts the calculator’s `plate-tensile-training-qa/1.0` export, validates units and Fmax = Rm × S0 / 1000, and rejects unresolved or conflicting specimen calculations. No conversion from post-fracture elongation A or Lu to chart displacement is attempted. `generation.json` retains the source hash, specimen identity, imported Fmax and actual model peak. All generated curves remain explicitly illustrative. Built-in material references have not been independently verified.
 
+**Planned calculator V5:** [material library roadmap](docs/TENSILE_V5_ROADMAP.md) — extensible plate reference datasets, persistent custom profiles and reproducible jobs. This is a development plan, not released functionality.
+
 The bundled calculator is V4.1. The editable job contract is `plate-tensile-job/1.0`; see [job workspace guide](tools/job_exchange/README.md), [schema](tools/job_exchange/plate_tensile_job.schema.json), [blank template](tools/job_exchange/plate_tensile_job_template.json), and [LLM preparation prompt](tools/job_exchange/tensile_job_llm_prompt.txt). The job format is imported in the calculator; use its specimen export for Curve Studio. The calculator and TUI are separate local windows; there is no server, live IPC or automatic browser-to-EXE launch. The JSON handoff is intentional and auditable.
 
 ### Reproduce a scanned chart
