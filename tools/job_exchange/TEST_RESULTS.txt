@@ -1,0 +1,39 @@
+PASS existing calculator initializes
+PASS default scenario solver Fmax
+PASS saved job validates
+PASS stage does not change current profile
+PASS expected values agree
+PASS apply canonical restores values/modes
+PASS legacy QA validates
+PASS legacy QA restore Fmax
+PASS unknown material context accepted as calculation-only
+PASS expected mismatch detected
+PASS calculated input is not overwritten by expected value
+PASS actual recomputed Fmax shown
+PASS unknown fields not fabricated
+PASS fixed and calculated modes restored
+PASS source expectation retained after edit
+PASS modified fixed input no longer claims old evidence
+PASS recalculation after edit
+PASS saved job preserves expected source result
+PASS file-picker roundtrip preserves edited fixed input
+PASS QA JSON preserves original expected comparison
+PASS updated QA can be reopened with original expectations
+PASS QA Markdown includes expected-versus-computed table
+PASS custom reference draft staged
+PASS custom reference roundtrip
+PASS invalid JSON rejected without replacing active job
+PASS duplicate IDs rejected
+PASS unsafe identifier rejected
+PASS unlabelled/non-simulation job rejected
+PASS incomplete built-in profile rejected
+PASS conflicting fixed values remain visible
+PASS fixed conflict not silently changed
+PASS existing curve handoff blocks inconsistent specimen
+PASS empty draft accepted for explicit missing-input review
+PASS new imported specimen stays blank
+PASS reset restores imported job
+PASS original Curve Studio QA schema and transfer retained
+PASS LLM prompt download works
+PASS no page errors
+TOTAL 38 passed

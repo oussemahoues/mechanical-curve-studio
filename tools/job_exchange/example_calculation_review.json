@@ -1,0 +1,101 @@
+{
+  "schema_version": "plate-tensile-job/1.0",
+  "data_status": "SIMULATED TRAINING DATA — NOT TEST RESULTS OR MATERIAL CERTIFICATION",
+  "job": {
+    "title": "Illustrative calculation review — two independent inputs",
+    "sources": [
+      "Training worksheet (fictional), calculation example 1"
+    ],
+    "notes": [
+      "Illustrative numerical example. Not a measured tensile result."
+    ],
+    "unresolved": [
+      "Material grade, orientation and actual test standard not supplied."
+    ]
+  },
+  "material": {
+    "grade": null,
+    "nominal_thickness_mm": null,
+    "plate_width_mm": null,
+    "orientation": null,
+    "reference": {
+      "mode": "none",
+      "custom": null
+    }
+  },
+  "settings": {
+    "yield_symbol": "Rp0.2",
+    "screen_a_pct": null,
+    "screen_z_pct": null,
+    "illustrative_modulus_gpa": null
+  },
+  "specimens": [
+    {
+      "id": "EX-01",
+      "area_basis": "dimensions",
+      "gauge_mode": "fixed50",
+      "cells": {
+        "s": {
+          "mode": "calculated",
+          "value": 120,
+          "evidence": "Illustrative worksheet, reported result"
+        },
+        "l": {
+          "mode": "calculated",
+          "value": 50,
+          "evidence": "Illustrative worksheet, reported result"
+        },
+        "y": {
+          "mode": "fixed",
+          "value": 300,
+          "evidence": "Illustrative worksheet, example 1"
+        },
+        "rm": {
+          "mode": "fixed",
+          "value": 450,
+          "evidence": "Illustrative worksheet, example 1"
+        },
+        "a": {
+          "mode": "calculated",
+          "value": 24,
+          "evidence": "Illustrative worksheet, reported result"
+        },
+        "su": {
+          "mode": "fixed",
+          "value": 72,
+          "evidence": "Illustrative worksheet, example 1"
+        },
+        "z": {
+          "mode": "calculated",
+          "value": 40,
+          "evidence": "Illustrative worksheet, reported result"
+        },
+        "fy": {
+          "mode": "calculated",
+          "value": 36,
+          "evidence": "Illustrative worksheet, reported result"
+        },
+        "fm": {
+          "mode": "calculated",
+          "value": 55,
+          "evidence": "Illustrative worksheet, reported result"
+        },
+        "lu": {
+          "mode": "fixed",
+          "value": 62,
+          "evidence": "Illustrative worksheet, example 1"
+        },
+        "b": {
+          "mode": "fixed",
+          "value": 20,
+          "evidence": "Illustrative worksheet, example 1"
+        },
+        "t0": {
+          "mode": "fixed",
+          "value": 6,
+          "evidence": "Illustrative worksheet, example 1"
+        }
+      }
+    }
+  ]
+}

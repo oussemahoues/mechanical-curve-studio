@@ -1,0 +1,53 @@
+{
+  "source": "examples/scan_1.webp",
+  "source_sha256": "6f0617052540808c25414f4543bdb632d7ace1f11752e47c2dd3c79d57701834",
+  "config": "examples/curve_1.json",
+  "status": "review_required",
+  "points": 1182,
+  "estimated_peak_kN": 143.59978621042222,
+  "estimated_peak_displacement_mm": 24.3609022556391,
+  "segments": [
+    {
+      "segment": 0,
+      "mode": "manual",
+      "name": "initial rise",
+      "manual_points": 4
+    },
+    {
+      "segment": 1,
+      "mode": "ridge_x",
+      "name": "main curve",
+      "points": 727,
+      "weak_points": 0,
+      "smoothing_p95_px": 0.18317460196700755,
+      "max_smoothing_delta_px": 0.6644359812204357,
+      "band_edge_points": 0,
+      "median_ridge_contrast": 114.20278923026598
+    },
+    {
+      "segment": 2,
+      "mode": "ridge_y",
+      "name": "terminal drop",
+      "points": 452,
+      "weak_points": 0,
+      "smoothing_p95_px": 0.11752398491224195,
+      "max_smoothing_delta_px": 0.3773525335024033,
+      "band_edge_points": 0,
+      "median_ridge_contrast": 122.52794679697007
+    },
+    {
+      "segment": 3,
+      "mode": "manual",
+      "name": "terminal tail",
+      "manual_points": 1
+    }
+  ],
+  "warnings": [
+    "Synthetic practice input: not measured test data.",
+    "Digitized reconstruction, not original test-machine data.",
+    "Manual segments and guide endpoints are estimated. Weak-evidence and search-band-edge points require visual review.",
+    "Smoothing deviation compares against the tracked ridge, not source truth.",
+    "Check overlay for tracking errors, grid/stamp interference and endpoint placement."
+  ],
+  "source_kind": "synthetic_practice_fixture"
+}

@@ -1,0 +1,95 @@
+{
+  "schema_version": "plate-tensile-job/1.0",
+  "data_status": "SIMULATED TRAINING DATA — NOT TEST RESULTS OR MATERIAL CERTIFICATION",
+  "job": {
+    "title": "Calculation review — illustrative",
+    "sources": [],
+    "notes": [],
+    "unresolved": []
+  },
+  "material": {
+    "grade": null,
+    "nominal_thickness_mm": null,
+    "plate_width_mm": null,
+    "orientation": null,
+    "reference": {
+      "mode": "none",
+      "custom": null
+    }
+  },
+  "settings": {
+    "yield_symbol": null,
+    "screen_a_pct": null,
+    "screen_z_pct": null,
+    "illustrative_modulus_gpa": null
+  },
+  "specimens": [
+    {
+      "id": "T01",
+      "area_basis": "direct",
+      "gauge_mode": "manual",
+      "cells": {
+        "s": {
+          "mode": "fixed",
+          "value": null,
+          "evidence": null
+        },
+        "l": {
+          "mode": "fixed",
+          "value": null,
+          "evidence": null
+        },
+        "y": {
+          "mode": "fixed",
+          "value": null,
+          "evidence": null
+        },
+        "rm": {
+          "mode": "fixed",
+          "value": null,
+          "evidence": null
+        },
+        "a": {
+          "mode": "fixed",
+          "value": null,
+          "evidence": null
+        },
+        "su": {
+          "mode": "calculated",
+          "value": null,
+          "evidence": null
+        },
+        "z": {
+          "mode": "fixed",
+          "value": null,
+          "evidence": null
+        },
+        "fy": {
+          "mode": "calculated",
+          "value": null,
+          "evidence": null
+        },
+        "fm": {
+          "mode": "calculated",
+          "value": null,
+          "evidence": null
+        },
+        "lu": {
+          "mode": "calculated",
+          "value": null,
+          "evidence": null
+        },
+        "b": {
+          "mode": "fixed",
+          "value": null,
+          "evidence": null
+        },
+        "t0": {
+          "mode": "fixed",
+          "value": null,
+          "evidence": null
+        }
+      }
+    }
+  ]
+}

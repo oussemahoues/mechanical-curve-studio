@@ -1,0 +1,23 @@
+name: Build Windows portable application
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  windows-x64:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          architecture: x64
+      - run: python build_windows.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mechanical-curve-studio-windows-x64
+          path: |
+            release/*.zip
+            release/*.sha256
+          if-no-files-found: error

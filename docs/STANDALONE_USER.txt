@@ -1,0 +1,46 @@
+MECHANICAL CURVE STUDIO 3.4.2-rc1 - PORTABLE WINDOWS x64
+
+1. Extract the entire release ZIP to a writable folder.
+2. Double-click Verify.bat. Check that the bundled runtime self-test passes.
+3. Double-click MechanicalCurveStudio.exe. Choose a task on the home screen.
+
+Keep the EXE, _internal, examples, tools and other files together. The compiled
+portable release requires no installed Python, pip or Internet access.
+The EXE is unsigned; comply with Windows and organization security policy.
+
+GUIDED MODE (default)
+  Tensile calculator V4.1: open the offline browser tool; enter values or
+  import an editable job in the Job workspace. Validate, apply, and review.
+  Save editable jobs to resume later; use the LLM preparation prompt to
+  extract source inputs for independent numerical review. Select and export a
+  hypothetical specimen, then return here and import the JSON. Only maximum
+  load transfers. Choose the reference shape and independent displacement.
+  F4 opens this pane; F12 opens the workspace menu.
+  Reproduce a scanned chart: choose image, set axes, mark guide points,
+  reconstruct, compare with source, save.
+  Create an illustrative curve: choose a reference, enter known physical
+  values (or both axis maxima), calculate, check and save.
+  Chart appearance: presets, individual line weights, grid, size, DPI,
+  and full-size preview; settings apply to both tasks.
+
+Up/Down or Tab selects; Enter chooses/edits; Left/Right adjusts;
+Esc returns or cancels. Click rows on mouse-capable terminals.
+Use at least 100 columns and 28 rows for a comfortable side-by-side view.
+Help lets you switch plot characters and shaded/character scan display.
+For calibration, use arrow keys or mouse positioning, Enter marks,
+Tab opens the action menu. Zoom for precision and check the original.
+
+A new job does not silently load sample data. Practice samples are
+explicitly available. The digitized source must be reviewed; generated
+curves are illustrative only and retain their neutral provenance caption.
+Save writes a new folder; open the folder or chart from the completion page.
+
+Expert mode: MechanicalCurveStudio.exe --expert
+Batch commands: MechanicalCurveStudio.exe --cli --help
+Self-test: MechanicalCurveStudio.exe --self-test --require-frozen
+See USER_GUIDE.md for instructions, CLI_REFERENCE.md for batch usage, and
+tools/job_exchange/README.md for the job format, prompt and examples.
+
+The included example scans are synthetic practice fixtures. Do not publish
+real laboratory scans or job files without permission. The builder validates
+the bundled runtime; test native use on your target PC as well.

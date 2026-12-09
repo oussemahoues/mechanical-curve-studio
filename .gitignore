@@ -1,0 +1,22 @@
+# Local runtime, builds, private data and editor caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.standalone-build/
+build/
+dist/
+release/
+output/
+examples-generated/
+private/
+jobs/
+local-data/
+*.zip
+*.exe
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

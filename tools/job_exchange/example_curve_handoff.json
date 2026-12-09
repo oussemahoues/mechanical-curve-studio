@@ -1,0 +1,266 @@
+{
+  "schema_version": "plate-tensile-training-qa/1.0",
+  "data_status": "SIMULATED TRAINING DATA — NOT TEST RESULTS OR MATERIAL CERTIFICATION",
+  "snapshot_type": "current scenario state, not an event history or test record",
+  "job_context": {
+    "job": {
+      "title": "Tensile calculation review",
+      "sources": [],
+      "notes": [
+        "Calculator-created hypothetical scenario; no measured results."
+      ],
+      "unresolved": []
+    },
+    "source_note": "Original imported job metadata; current solver results may differ. Save editable job for source expectations."
+  },
+  "exported_at": "2026-12-09T11:02:30.541Z",
+  "material": {
+    "name": "S275JR",
+    "t": 15,
+    "w": 1000,
+    "chosen": "T",
+    "orientation": "T",
+    "expected": "T",
+    "family": "S275",
+    "kind": "built-in",
+    "generic": false,
+    "source": "EN 10025-2:2019, Table 6; clause 10.2.1",
+    "sourceUrl": "https://www.womicsteel.com/uploads/BS_EN_10025_2_2019-Hot-rolled-products-of-structural-steels-Part-2-Technical-delivery-conditions-for-non-alloy-structural-steels.pdf",
+    "testBasis": "ISO 6892-1:2019",
+    "yieldType": "ReH",
+    "yMin": 275,
+    "rmMin": 410,
+    "rmMax": 560,
+    "aMin": 21,
+    "zMin": null,
+    "basis": "prop",
+    "gauge": 5.65,
+    "requiredWidth": null,
+    "jobReferenceMode": "built-in",
+    "jobGrade": "S275JR",
+    "jobTitle": "Tensile calculation review",
+    "scenarioYieldType": "ReH",
+    "screenA": 60,
+    "screenZ": 85,
+    "chartModulus": 200
+  },
+  "reference_scope": "Numerical comparisons only; no actual measurement, sampling, chemistry, impact, traceability or conformity verification.",
+  "screening_basis": "Illustrative configurable alerts, not empirical statistics or standard requirements.",
+  "specimens": [
+    {
+      "id": "T01",
+      "area_basis": "direct",
+      "gauge_equation": "Proportional k=5.65",
+      "yield_definition": "ReH",
+      "values": {
+        "s": {
+          "symbol": "S₀",
+          "unit": "mm²",
+          "mode": "fixed",
+          "value": 300
+        },
+        "l": {
+          "symbol": "L₀",
+          "unit": "mm",
+          "mode": "calculated",
+          "value": 97.86087062764159
+        },
+        "y": {
+          "symbol": "ReH",
+          "unit": "MPa",
+          "mode": "fixed",
+          "value": 305
+        },
+        "rm": {
+          "symbol": "Rₘ",
+          "unit": "MPa",
+          "mode": "fixed",
+          "value": 485
+        },
+        "a": {
+          "symbol": "A",
+          "unit": "%",
+          "mode": "fixed",
+          "value": 25
+        },
+        "su": {
+          "symbol": "Sᵤ",
+          "unit": "mm²",
+          "mode": "calculated",
+          "value": 150
+        },
+        "z": {
+          "symbol": "Z",
+          "unit": "%",
+          "mode": "fixed",
+          "value": 50
+        },
+        "fy": {
+          "symbol": "Fy",
+          "unit": "kN",
+          "mode": "calculated",
+          "value": 91.5
+        },
+        "fm": {
+          "symbol": "Fmax",
+          "unit": "kN",
+          "mode": "calculated",
+          "value": 145.5
+        },
+        "lu": {
+          "symbol": "Lᵤ",
+          "unit": "mm",
+          "mode": "calculated",
+          "value": 122.32608828455199
+        }
+      },
+      "active_equations": [
+        {
+          "name": "Proportional gauge L₀ = k√S₀",
+          "terms": [
+            "S₀",
+            "L₀"
+          ]
+        },
+        {
+          "name": "Yield = 1000 × Fy / S₀",
+          "terms": [
+            "ReH",
+            "Fy",
+            "S₀"
+          ]
+        },
+        {
+          "name": "Rₘ = 1000 × Fmax / S₀",
+          "terms": [
+            "Rₘ",
+            "Fmax",
+            "S₀"
+          ]
+        },
+        {
+          "name": "A = 100 × (Lᵤ / L₀ − 1)",
+          "terms": [
+            "A",
+            "L₀",
+            "Lᵤ"
+          ]
+        },
+        {
+          "name": "Z = 100 × (1 − Sᵤ / S₀)",
+          "terms": [
+            "Z",
+            "S₀",
+            "Sᵤ"
+          ]
+        }
+      ],
+      "checks": {
+        "errors": [],
+        "outside": [],
+        "notes": [],
+        "screen": [],
+        "gaugeOK": true,
+        "comparisons": [
+          {
+            "key": "y",
+            "name": "ReH",
+            "value": 305,
+            "min": 275,
+            "max": null,
+            "status": "WITHIN",
+            "reason": "Numerical comparison only"
+          },
+          {
+            "key": "rm",
+            "name": "Rm",
+            "value": 485,
+            "min": 410,
+            "max": 560,
+            "status": "WITHIN",
+            "reason": "Numerical comparison only"
+          },
+          {
+            "key": "a",
+            "name": "A",
+            "value": 25,
+            "min": 21,
+            "max": null,
+            "status": "WITHIN",
+            "reason": "Numerical comparison only"
+          },
+          {
+            "key": "z",
+            "name": "Z",
+            "value": 50,
+            "min": null,
+            "max": null,
+            "status": "NOT_SPECIFIED_OR_UNKNOWN",
+            "reason": "No established reference limit"
+          }
+        ],
+        "redundant_constraints": []
+      },
+      "job_review": {
+        "expectations": [
+          {
+            "key": "l",
+            "label": "L₀",
+            "unit": "mm",
+            "expected": 97.86087062764159,
+            "actual": 97.86087062764159,
+            "delta": 0,
+            "status": "Agrees",
+            "evidence": null
+          },
+          {
+            "key": "su",
+            "label": "Sᵤ",
+            "unit": "mm²",
+            "expected": 150,
+            "actual": 150,
+            "delta": 0,
+            "status": "Agrees",
+            "evidence": null
+          },
+          {
+            "key": "fy",
+            "label": "Fy",
+            "unit": "kN",
+            "expected": 91.5,
+            "actual": 91.5,
+            "delta": 0,
+            "status": "Agrees",
+            "evidence": null
+          },
+          {
+            "key": "fm",
+            "label": "Fmax",
+            "unit": "kN",
+            "expected": 145.5,
+            "actual": 145.5,
+            "delta": 0,
+            "status": "Agrees",
+            "evidence": null
+          },
+          {
+            "key": "lu",
+            "label": "Lᵤ",
+            "unit": "mm",
+            "expected": 122.32608828455199,
+            "actual": 122.32608828455199,
+            "delta": 0,
+            "status": "Agrees",
+            "evidence": null
+          }
+        ],
+        "ignored": [
+          "b₀ inactive in direct area mode",
+          "t₀ inactive in direct area mode"
+        ],
+        "fixed_evidence": {},
+        "comparison_tolerance": "0.005 in displayed unit + 1 ppm of larger magnitude"
+      }
+    }
+  ]
+}

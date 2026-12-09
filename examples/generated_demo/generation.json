@@ -1,0 +1,39 @@
+{
+  "status": "illustrative_only_not_test_evidence",
+  "data_kind": "synthetic_template_model_not_measured",
+  "notice": "SIMULATED / ILLUSTRATIVE - NOT MEASURED DATA",
+  "method": "two_anchor_piecewise_x_scaling",
+  "template_csv": "examples/result_1/points.csv",
+  "template_sha256": "630dd3eec01d527cb7835b96644d134e69b553482c414132c939c252e8577c9a",
+  "reference_config_sha256": "263a082ff0378c6a74bfe79d0d239c1bb3ccf6ad6f33f370483cb5ef79b0493d",
+  "inputs": {
+    "peak_load": 165.0,
+    "peak_displacement": 22.0,
+    "fracture_displacement": 38.0,
+    "x_max": 42.5,
+    "y_max": 180.0
+  },
+  "axes": {
+    "x_max_mm": 42.5,
+    "y_max_kN": 180.0
+  },
+  "template_anchors": {
+    "peak_load_kN": 143.59979,
+    "peak_displacement_mm": 24.3609,
+    "fracture_onset_displacement_mm": 37.39348
+  },
+  "model_anchors": {
+    "peak_load_kN": 165.0,
+    "peak_displacement_mm": 22.0,
+    "fracture_onset_displacement_mm": 38.0,
+    "max_displacement_mm": 39.10769778508938,
+    "fracture_onset_load_kN": 112.88683395706914
+  },
+  "point_count": 1182,
+  "limitations": [
+    "Shape inherited from an approximate digitized reference, including its uncertain segments.",
+    "Non-targeted features are modeled, not inferred from new measurements.",
+    "No material constitutive law, specimen properties, or measurement uncertainty has been established.",
+    "Do not substitute this chart for actual laboratory results."
+  ]
+}

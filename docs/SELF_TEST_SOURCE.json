@@ -1,0 +1,32 @@
+{
+  "result": "PASS",
+  "version": "3.4.2-rc1",
+  "frozen": false,
+  "runtime": "3.13.5",
+  "dependencies": {
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "PIL": "12.3.0",
+    "matplotlib": "3.10.8",
+    "prompt_toolkit": "3.0.52"
+  },
+  "examples": [
+    {
+      "example": 1,
+      "digitized_points": 1182,
+      "generated_points": 1182,
+      "result": "PASS"
+    },
+    {
+      "example": 2,
+      "digitized_points": 1189,
+      "generated_points": 1189,
+      "result": "PASS"
+    }
+  ],
+  "tensile_job_exchange": {
+    "result": "PASS",
+    "calculator": "4.1",
+    "sample_maximum_load_kN": 145.5
+  }
+}

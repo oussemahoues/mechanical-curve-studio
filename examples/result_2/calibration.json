@@ -1,0 +1,135 @@
+{
+  "source_kind": "synthetic_practice_fixture",
+  "image_size_px": [
+    920,
+    860
+  ],
+  "corners_px": [
+    [
+      74,
+      795
+    ],
+    [
+      872,
+      795
+    ],
+    [
+      872,
+      54
+    ],
+    [
+      74,
+      54
+    ]
+  ],
+  "x_max": 45.0,
+  "y_max": 200.0,
+  "title": "Synthetic practice curve 2",
+  "dpi": 160,
+  "segments": [
+    {
+      "mode": "manual",
+      "name": "initial rise",
+      "points": [
+        [
+          74,
+          795
+        ],
+        [
+          78,
+          500
+        ],
+        [
+          82,
+          360
+        ],
+        [
+          96,
+          350
+        ]
+      ]
+    },
+    {
+      "mode": "ridge_x",
+      "name": "main curve",
+      "points": [
+        [
+          96,
+          350
+        ],
+        [
+          165,
+          275
+        ],
+        [
+          255,
+          218
+        ],
+        [
+          360,
+          167
+        ],
+        [
+          470,
+          148
+        ],
+        [
+          580,
+          143
+        ],
+        [
+          670,
+          164
+        ],
+        [
+          745,
+          222
+        ],
+        [
+          800,
+          310
+        ]
+      ],
+      "band_px": 7,
+      "smooth_window_px": 15
+    },
+    {
+      "mode": "ridge_y",
+      "name": "terminal drop",
+      "points": [
+        [
+          800,
+          310
+        ],
+        [
+          801,
+          500
+        ],
+        [
+          802,
+          680
+        ],
+        [
+          804,
+          790
+        ]
+      ],
+      "band_px": 5,
+      "smooth_window_px": 15
+    },
+    {
+      "mode": "manual",
+      "name": "terminal tail",
+      "points": [
+        [
+          804,
+          790
+        ],
+        [
+          825,
+          790
+        ]
+      ]
+    }
+  ]
+}

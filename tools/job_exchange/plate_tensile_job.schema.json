@@ -1,0 +1,1433 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Plate tensile calculation-review job 1.0",
+  "description": "Structural contract. The calculator additionally checks unique specimen IDs, context, applicability, cross-field references, equations and expected values. Not a measured test record.",
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "plate-tensile-job/1.0"
+    },
+    "data_status": {
+      "const": "SIMULATED TRAINING DATA — NOT TEST RESULTS OR MATERIAL CERTIFICATION"
+    },
+    "job": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "sources": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000,
+            "pattern": "\\S"
+          }
+        },
+        "notes": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000,
+            "pattern": "\\S"
+          }
+        },
+        "unresolved": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 3000,
+            "pattern": "\\S"
+          }
+        }
+      },
+      "required": [
+        "title",
+        "sources",
+        "notes",
+        "unresolved"
+      ],
+      "additionalProperties": false
+    },
+    "material": {
+      "type": "object",
+      "properties": {
+        "grade": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "\\S"
+        },
+        "nominal_thickness_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "plate_width_mm": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        },
+        "orientation": {
+          "enum": [
+            "L",
+            "T",
+            null
+          ]
+        },
+        "reference": {
+          "type": "object",
+          "properties": {
+            "mode": {
+              "enum": [
+                "none",
+                "built-in",
+                "custom"
+              ]
+            },
+            "custom": {
+              "anyOf": [
+                {
+                  "type": "null"
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "source": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1,
+                      "maxLength": 10000,
+                      "pattern": "\\S"
+                    },
+                    "test_method": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1,
+                      "maxLength": 10000,
+                      "pattern": "\\S"
+                    },
+                    "yield_symbol": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1,
+                      "maxLength": 10000,
+                      "pattern": "\\S"
+                    },
+                    "delivery_condition": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "minLength": 1,
+                      "maxLength": 10000,
+                      "pattern": "\\S"
+                    },
+                    "gauge_basis": {
+                      "enum": [
+                        "none",
+                        "prop",
+                        "fixed"
+                      ]
+                    },
+                    "gauge_value": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "exclusiveMinimum": 0
+                    },
+                    "limits": {
+                      "type": "object",
+                      "properties": {
+                        "yield_min_mpa": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "exclusiveMinimum": 0
+                        },
+                        "yield_max_mpa": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "exclusiveMinimum": 0
+                        },
+                        "rm_min_mpa": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "exclusiveMinimum": 0
+                        },
+                        "rm_max_mpa": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "exclusiveMinimum": 0
+                        },
+                        "a_min_pct": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0
+                        },
+                        "z_min_pct": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "minimum": 0,
+                          "exclusiveMaximum": 100
+                        }
+                      },
+                      "required": [
+                        "yield_min_mpa",
+                        "yield_max_mpa",
+                        "rm_min_mpa",
+                        "rm_max_mpa",
+                        "a_min_pct",
+                        "z_min_pct"
+                      ],
+                      "additionalProperties": false
+                    },
+                    "canonical_profile": {
+                      "anyOf": [
+                        {
+                          "type": "null"
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "schema_version": {
+                              "const": "plate-tensile-profile/1.0"
+                            },
+                            "material": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "minLength": 1,
+                              "maxLength": 100,
+                              "pattern": "\\S"
+                            },
+                            "product_form": {
+                              "const": "plate"
+                            },
+                            "product_standard": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "minLength": 1,
+                              "maxLength": 2000,
+                              "pattern": "\\S"
+                            },
+                            "edition": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "minLength": 1,
+                              "maxLength": 2000,
+                              "pattern": "\\S"
+                            },
+                            "delivery_condition": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "minLength": 1,
+                              "maxLength": 2000,
+                              "pattern": "\\S"
+                            },
+                            "nominal_thickness_mm": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "exclusiveMinimum": 0
+                            },
+                            "plate_width_mm": {
+                              "type": [
+                                "number",
+                                "null"
+                              ],
+                              "exclusiveMinimum": 0
+                            },
+                            "orientation": {
+                              "enum": [
+                                "longitudinal",
+                                "transverse",
+                                null
+                              ]
+                            },
+                            "test_standard": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "minLength": 1,
+                              "maxLength": 2000,
+                              "pattern": "\\S"
+                            },
+                            "yield_symbol": {
+                              "type": [
+                                "string",
+                                "null"
+                              ],
+                              "minLength": 1,
+                              "maxLength": 2000,
+                              "pattern": "\\S"
+                            },
+                            "gauge_length": {
+                              "type": "object",
+                              "properties": {
+                                "mode": {
+                                  "enum": [
+                                    "proportional",
+                                    "fixed",
+                                    null
+                                  ]
+                                },
+                                "k": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "exclusiveMinimum": 0
+                                },
+                                "fixed_mm": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "exclusiveMinimum": 0
+                                }
+                              },
+                              "required": [
+                                "mode",
+                                "k",
+                                "fixed_mm"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "limits": {
+                              "type": "object",
+                              "properties": {
+                                "yield_min_mpa": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "exclusiveMinimum": 0
+                                },
+                                "yield_max_mpa": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "exclusiveMinimum": 0
+                                },
+                                "rm_min_mpa": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "exclusiveMinimum": 0
+                                },
+                                "rm_max_mpa": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "exclusiveMinimum": 0
+                                },
+                                "a_min_pct": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0
+                                },
+                                "z_min_pct": {
+                                  "type": [
+                                    "number",
+                                    "null"
+                                  ],
+                                  "minimum": 0,
+                                  "exclusiveMaximum": 100
+                                }
+                              },
+                              "required": [
+                                "yield_min_mpa",
+                                "yield_max_mpa",
+                                "rm_min_mpa",
+                                "rm_max_mpa",
+                                "a_min_pct",
+                                "z_min_pct"
+                              ],
+                              "additionalProperties": false
+                            },
+                            "sources": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "reference": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 2000,
+                                    "pattern": "\\S"
+                                  },
+                                  "locator": {
+                                    "type": "string",
+                                    "minLength": 1,
+                                    "maxLength": 2000,
+                                    "pattern": "\\S"
+                                  },
+                                  "url": {
+                                    "type": [
+                                      "string",
+                                      "null"
+                                    ],
+                                    "minLength": 1,
+                                    "maxLength": 2000,
+                                    "pattern": "\\S"
+                                  },
+                                  "fields": {
+                                    "type": "array",
+                                    "minItems": 1,
+                                    "items": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 2000,
+                                      "pattern": "\\S"
+                                    }
+                                  }
+                                },
+                                "required": [
+                                  "reference",
+                                  "locator",
+                                  "url",
+                                  "fields"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "not_specified": {
+                              "type": "array",
+                              "uniqueItems": true,
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 2000,
+                                "pattern": "\\S"
+                              }
+                            },
+                            "unresolved": {
+                              "type": "array",
+                              "items": {
+                                "type": "string",
+                                "minLength": 1,
+                                "maxLength": 2000,
+                                "pattern": "\\S"
+                              }
+                            }
+                          },
+                          "required": [
+                            "schema_version",
+                            "material",
+                            "product_form",
+                            "product_standard",
+                            "edition",
+                            "delivery_condition",
+                            "nominal_thickness_mm",
+                            "plate_width_mm",
+                            "orientation",
+                            "test_standard",
+                            "yield_symbol",
+                            "gauge_length",
+                            "limits",
+                            "sources",
+                            "not_specified",
+                            "unresolved"
+                          ],
+                          "additionalProperties": false
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "source",
+                    "test_method",
+                    "yield_symbol",
+                    "delivery_condition",
+                    "gauge_basis",
+                    "gauge_value",
+                    "limits",
+                    "canonical_profile"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            }
+          },
+          "required": [
+            "mode",
+            "custom"
+          ],
+          "additionalProperties": false,
+          "allOf": [
+            {
+              "if": {
+                "properties": {
+                  "mode": {
+                    "const": "custom"
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "custom": {
+                    "type": "object",
+                    "properties": {
+                      "source": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 10000,
+                        "pattern": "\\S"
+                      },
+                      "test_method": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 10000,
+                        "pattern": "\\S"
+                      },
+                      "yield_symbol": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 10000,
+                        "pattern": "\\S"
+                      },
+                      "delivery_condition": {
+                        "type": [
+                          "string",
+                          "null"
+                        ],
+                        "minLength": 1,
+                        "maxLength": 10000,
+                        "pattern": "\\S"
+                      },
+                      "gauge_basis": {
+                        "enum": [
+                          "none",
+                          "prop",
+                          "fixed"
+                        ]
+                      },
+                      "gauge_value": {
+                        "type": [
+                          "number",
+                          "null"
+                        ],
+                        "exclusiveMinimum": 0
+                      },
+                      "limits": {
+                        "type": "object",
+                        "properties": {
+                          "yield_min_mpa": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "exclusiveMinimum": 0
+                          },
+                          "yield_max_mpa": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "exclusiveMinimum": 0
+                          },
+                          "rm_min_mpa": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "exclusiveMinimum": 0
+                          },
+                          "rm_max_mpa": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "exclusiveMinimum": 0
+                          },
+                          "a_min_pct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0
+                          },
+                          "z_min_pct": {
+                            "type": [
+                              "number",
+                              "null"
+                            ],
+                            "minimum": 0,
+                            "exclusiveMaximum": 100
+                          }
+                        },
+                        "required": [
+                          "yield_min_mpa",
+                          "yield_max_mpa",
+                          "rm_min_mpa",
+                          "rm_max_mpa",
+                          "a_min_pct",
+                          "z_min_pct"
+                        ],
+                        "additionalProperties": false
+                      },
+                      "canonical_profile": {
+                        "anyOf": [
+                          {
+                            "type": "null"
+                          },
+                          {
+                            "type": "object",
+                            "properties": {
+                              "schema_version": {
+                                "const": "plate-tensile-profile/1.0"
+                              },
+                              "material": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "minLength": 1,
+                                "maxLength": 100,
+                                "pattern": "\\S"
+                              },
+                              "product_form": {
+                                "const": "plate"
+                              },
+                              "product_standard": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "minLength": 1,
+                                "maxLength": 2000,
+                                "pattern": "\\S"
+                              },
+                              "edition": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "minLength": 1,
+                                "maxLength": 2000,
+                                "pattern": "\\S"
+                              },
+                              "delivery_condition": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "minLength": 1,
+                                "maxLength": 2000,
+                                "pattern": "\\S"
+                              },
+                              "nominal_thickness_mm": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "exclusiveMinimum": 0
+                              },
+                              "plate_width_mm": {
+                                "type": [
+                                  "number",
+                                  "null"
+                                ],
+                                "exclusiveMinimum": 0
+                              },
+                              "orientation": {
+                                "enum": [
+                                  "longitudinal",
+                                  "transverse",
+                                  null
+                                ]
+                              },
+                              "test_standard": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "minLength": 1,
+                                "maxLength": 2000,
+                                "pattern": "\\S"
+                              },
+                              "yield_symbol": {
+                                "type": [
+                                  "string",
+                                  "null"
+                                ],
+                                "minLength": 1,
+                                "maxLength": 2000,
+                                "pattern": "\\S"
+                              },
+                              "gauge_length": {
+                                "type": "object",
+                                "properties": {
+                                  "mode": {
+                                    "enum": [
+                                      "proportional",
+                                      "fixed",
+                                      null
+                                    ]
+                                  },
+                                  "k": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "fixed_mm": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "exclusiveMinimum": 0
+                                  }
+                                },
+                                "required": [
+                                  "mode",
+                                  "k",
+                                  "fixed_mm"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "limits": {
+                                "type": "object",
+                                "properties": {
+                                  "yield_min_mpa": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "yield_max_mpa": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "rm_min_mpa": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "rm_max_mpa": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "exclusiveMinimum": 0
+                                  },
+                                  "a_min_pct": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "minimum": 0
+                                  },
+                                  "z_min_pct": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "minimum": 0,
+                                    "exclusiveMaximum": 100
+                                  }
+                                },
+                                "required": [
+                                  "yield_min_mpa",
+                                  "yield_max_mpa",
+                                  "rm_min_mpa",
+                                  "rm_max_mpa",
+                                  "a_min_pct",
+                                  "z_min_pct"
+                                ],
+                                "additionalProperties": false
+                              },
+                              "sources": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "reference": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 2000,
+                                      "pattern": "\\S"
+                                    },
+                                    "locator": {
+                                      "type": "string",
+                                      "minLength": 1,
+                                      "maxLength": 2000,
+                                      "pattern": "\\S"
+                                    },
+                                    "url": {
+                                      "type": [
+                                        "string",
+                                        "null"
+                                      ],
+                                      "minLength": 1,
+                                      "maxLength": 2000,
+                                      "pattern": "\\S"
+                                    },
+                                    "fields": {
+                                      "type": "array",
+                                      "minItems": 1,
+                                      "items": {
+                                        "type": "string",
+                                        "minLength": 1,
+                                        "maxLength": 2000,
+                                        "pattern": "\\S"
+                                      }
+                                    }
+                                  },
+                                  "required": [
+                                    "reference",
+                                    "locator",
+                                    "url",
+                                    "fields"
+                                  ],
+                                  "additionalProperties": false
+                                }
+                              },
+                              "not_specified": {
+                                "type": "array",
+                                "uniqueItems": true,
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 2000,
+                                  "pattern": "\\S"
+                                }
+                              },
+                              "unresolved": {
+                                "type": "array",
+                                "items": {
+                                  "type": "string",
+                                  "minLength": 1,
+                                  "maxLength": 2000,
+                                  "pattern": "\\S"
+                                }
+                              }
+                            },
+                            "required": [
+                              "schema_version",
+                              "material",
+                              "product_form",
+                              "product_standard",
+                              "edition",
+                              "delivery_condition",
+                              "nominal_thickness_mm",
+                              "plate_width_mm",
+                              "orientation",
+                              "test_standard",
+                              "yield_symbol",
+                              "gauge_length",
+                              "limits",
+                              "sources",
+                              "not_specified",
+                              "unresolved"
+                            ],
+                            "additionalProperties": false
+                          }
+                        ]
+                      }
+                    },
+                    "required": [
+                      "source",
+                      "test_method",
+                      "yield_symbol",
+                      "delivery_condition",
+                      "gauge_basis",
+                      "gauge_value",
+                      "limits",
+                      "canonical_profile"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "else": {
+                "properties": {
+                  "custom": {
+                    "type": "null"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      "required": [
+        "grade",
+        "nominal_thickness_mm",
+        "plate_width_mm",
+        "orientation",
+        "reference"
+      ],
+      "additionalProperties": false
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "yield_symbol": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "\\S"
+        },
+        "screen_a_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "screen_z_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "exclusiveMaximum": 100
+        },
+        "illustrative_modulus_gpa": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0
+        }
+      },
+      "required": [
+        "yield_symbol",
+        "screen_a_pct",
+        "screen_z_pct",
+        "illustrative_modulus_gpa"
+      ],
+      "additionalProperties": false
+    },
+    "specimens": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 20,
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9][A-Za-z0-9._-]{0,39}$"
+          },
+          "area_basis": {
+            "enum": [
+              "direct",
+              "dimensions"
+            ]
+          },
+          "gauge_mode": {
+            "enum": [
+              "manual",
+              "prop",
+              "fixed50",
+              "fixed80",
+              "ref"
+            ]
+          },
+          "cells": {
+            "type": "object",
+            "properties": {
+              "s": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "s: mm². Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "l": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "l: mm. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "y": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "y: MPa. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "rm": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "rm: MPa. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "a": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "a: %. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "su": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "su: mm². Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "z": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "z: %. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "fy": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "fy: kN. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "fm": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "fm: kN. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "lu": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "lu: mm. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "b": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "b: mm. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              },
+              "t0": {
+                "type": "object",
+                "properties": {
+                  "mode": {
+                    "enum": [
+                      "fixed",
+                      "calculated"
+                    ]
+                  },
+                  "value": {
+                    "type": [
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "evidence": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "minLength": 1,
+                    "maxLength": 2000,
+                    "pattern": "\\S"
+                  }
+                },
+                "required": [
+                  "mode",
+                  "value",
+                  "evidence"
+                ],
+                "additionalProperties": false,
+                "description": "t0: mm. Fixed value is a solver input. Calculated value is an optional expected result, never a solver input."
+              }
+            },
+            "required": [
+              "s",
+              "l",
+              "y",
+              "rm",
+              "a",
+              "su",
+              "z",
+              "fy",
+              "fm",
+              "lu",
+              "b",
+              "t0"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "area_basis",
+          "gauge_mode",
+          "cells"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "data_status",
+    "job",
+    "material",
+    "settings",
+    "specimens"
+  ],
+  "additionalProperties": false
+}

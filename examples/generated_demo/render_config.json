@@ -1,0 +1,12 @@
+{
+  "title": "Synthetic practice curve 1",
+  "dpi": 160,
+  "line_width": 0.85,
+  "axis_width": 0.65,
+  "major_grid_width": 0.55,
+  "minor_grid_width": 0.4,
+  "tick_width": 0.8,
+  "x_max": 42.5,
+  "y_max": 180.0,
+  "data_kind": "synthetic_template_model_not_measured"
+}
